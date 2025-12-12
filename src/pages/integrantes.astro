@@ -1,0 +1,42 @@
+
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CardInfo from "@/components/CardInfo.astro";
+import CardMembers from "@/components/CardMembers.astro";
+
+const members = [
+	{ name: "MARIA PAULA SIERRA ROJAS", role: "Estudiante de maestría",link: "" },
+	{ name: "ANGGIE SOFIA MENDOZA MARTINEZ", role: "Estudiante",link:"" },
+	{ name: "ORLANDO VILLANUEVA MARTINEZ", role: "Profesor",link:"" },
+	{ name: "RUTH HELENA VALLEJO SIERRA", role: "Integrante docente de planta",link:"https://siciud.udistrital.edu.co/Pinvestigador/Ver/27057" },
+	{ name: "JOHN FRANCISCO CUERVO ALONSO", role: "Integrante docente (vinculación especial - TCO / MTO)",link:"" },
+	{ name: "JOSE LIBARDO BORJA SUAREZ", role: "Profesor",link:"" },
+	{ name: "CARLOS ARTURO REINA RODRIGUEZ", role: "Docente, Director",link:"https://siciud.udistrital.edu.co/Pinvestigador/Ver/27447" },
+	{ name: "JOHN ALEXANDER CASTRO LOZANO", role: "Profesor",link:"" }
+    ]
+---
+
+<BaseLayout>
+	<div class="flex flex-col items-center min-h-screen w-full">
+		<header class="text-center mb-8 mt-8">
+			<h1 class="text-3xl md:text-5xl font-extrabold text-gray-100 leading-tight">
+				Integrantes
+			</h1>
+			<div class="mt-4 flex justify-center">
+				<span class="block w-24 h-1 bg-indigo-600 rounded"></span>
+			</div>
+		</header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-6 md:gap-8 auto-rows-fr">
+        {members.map((m) => (
+            <CardMembers
+            title={m.name}
+            subtitle={m.role}
+            {...(m.link ? { href: m.link } : {})}
+            />
+        ))}
+        </div>
+	</div>
+
+</BaseLayout>
+

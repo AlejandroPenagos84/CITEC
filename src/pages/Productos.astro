@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CardInfo from "@/components/CardInfo.astro";
+import CardMembers from "@/components/CardMembers.astro";
+
+const members = [
+	{ name: "Formación de docentes y transformaciones desde la ingeniería", role: "Carlos Reina",link: "https://www.academia.edu/118831881/Formaci%C3%B3n_de_docentes_y_transformaciones_desde_la_ingenier%C3%ADa" },
+	{ name: "Historia de los jovenes en Colombia 1903-1991", role: "Carlos Reina",link:"https://www.academia.edu/93478041/Historia_de_los_jovenes_en_Colombia_1903_1991" },
+	{ name: "Caldas, el arte y la ciencia", role: "Carlos Reina",link:"https://www.academia.edu/127052422/Caldas_el_arte_y_la_ciencia" },
+	{ name: "El bipartidismo colombiano y las modalidades de oposición política", role: "Orlando Villanueva",link:"https://www.academia.edu/90247382/El_bipartidismo_colombiano_y_las_modalidades_de_oposici%C3%B3n_pol%C3%ADtica" },
+	{ name: "Educación y revolución cibernética", role: "Orlando Villanueva",link:"https://www.academia.edu/90247381/Educaci%C3%B3n_y_revoluci%C3%B3n_cibern%C3%A9tica" },
+	{ name: "Delincuentes: Alias y Vida Cotidiana en Bogotá, 1963", role: "Orlando Villanueva",link:"https://www.academia.edu/90247379/Delincuentes_Alias_y_Vida_Cotidiana_en_Bogot%C3%A1_1963" },
+
+    ]
+---
+
+<BaseLayout>
+	<div class="flex flex-col items-center min-h-screen w-full">
+		<header class="text-center mb-8 mt-8">
+			<h1 class="text-3xl md:text-5xl font-extrabold text-gray-100 leading-tight">
+				Productos
+			</h1>
+			<div class="mt-4 flex justify-center">
+				<span class="block w-24 h-1 bg-indigo-600 rounded"></span>
+			</div>
+		</header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-6 md:gap-8 auto-rows-fr">
+        {members.map((m) => (
+            <CardMembers
+            title={m.name}
+            subtitle={m.role}
+            {...(m.link ? { href: m.link } : {})}
+            />
+        ))}
+        </div>
+	</div>
+
+</BaseLayout>
+

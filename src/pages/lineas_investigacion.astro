@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CardInfo from "@/components/CardInfo.astro";
+import CardMembers from "@/components/CardMembers.astro";
+import Card from "@/components/Card.astro";
+import CardInvestigation from "@/components/CardInvestigation.astro";
+
+const lines = [
+  { title: "Arte y Sociedad", subtitle: "Línea de investigación", href: "" },
+  { title: "Arte y Culturas Tradicionales Populares", subtitle: "Línea de investigación", href: "" },
+  { title: "Relación Entre la Pedagogía y la Didáctica", subtitle: "Línea de investigación", href: "" },
+  { title: "Música y Contexto: Músicas y Expresiones Sonoras, Regionales, Tradicionales y Populares de Colombia, Latinoamérica y el Caribe", subtitle: "Línea de investigación", href: "" },
+  { title: "Agentes Culturales, Políticas e Instituciones: Creadores, Gestores, Productores, Difusores, Intérpretes", subtitle: "Línea de investigación", href: "" },
+  { title: "Música, Ciencias y Tecnología", subtitle: "Línea de investigación", href: "" },
+  { title: "Cultura, Tecnología y Educación", subtitle: "Línea de investigación", href: "" },
+  { title: "TIC y Sociedad: Sus Aplicaciones y Prácticas", subtitle: "Línea de investigación", href: "" },
+];
+---
+
+<BaseLayout>
+  <div class="flex flex-col items-center min-h-screen w-full">
+    <header class="text-center mb-8 mt-8">
+      <h1 class="text-3xl md:text-5xl font-extrabold text-gray-100 leading-tight">
+        Líneas de investigación
+      </h1>
+      <div class="mt-4 flex justify-center">
+        <span class="block w-24 h-1 bg-indigo-600 rounded"></span>
+      </div>
+    </header>
+
+    <div class="max-w-7xl w-full mx-auto px-4 mb-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 auto-rows-fr">
+        {lines.map((l) => (
+          l.href ? (
+            <CardInvestigation title={l.title} subtitle={l.subtitle} href={l.href} />
+          ) : (
+            <CardInvestigation title={l.title} subtitle={l.subtitle} />
+          )
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

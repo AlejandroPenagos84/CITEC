@@ -1,0 +1,61 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CardInfo from "@/components/CardInfo.astro";
+
+type QuienesEntry = CollectionEntry<"quienesSomos">;
+
+const integrantes = await getCollection("quienesSomos");
+
+// Ordenar por fecha
+integrantes.sort(
+  (a: QuienesEntry, b: QuienesEntry) =>
+    b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout>
+  <div class="flex flex-col items-center min-h-screen w-full">
+    <header class="text-center mb-8">
+      <h1
+        class="text-3xl md:text-5xl font-extrabold text-gray-100 leading-tight"
+      >
+        Semilleros de Investigación
+      </h1>
+
+      <!-- línea decorativa (acento) -->
+      <div class="mt-4 flex justify-center">
+        <span class="block w-24 h-1 bg-indigo-600 rounded"></span>
+      </div>
+    </header>
+
+    <!-- Misión y Visión (lado a lado en pantallas medianas en adelante) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-3/4 mx-auto mb-12">
+      <!-- Card 1 -->
+
+    <CardInfo
+      title="Semillero Solución Ingeniería y Entornos Sociales"
+      subtitle="Objetivo general"
+      href="https://siciud.udistrital.edu.co/PSemilleros/Ver/479"
+    >
+      Surge la necesidad de realizar una investigación exploratoria que responda
+      a las necesidades de la academia, de las profesiones y de los problemas
+      sociales, desde una perspectiva ingenieril y humanística. Se conforma y
+      articula con los estudiantes de la Facultad de Ingeniería de la Universidad
+      Distrital, en particular, de ingeniería de sistemas.
+    </CardInfo>
+
+    <CardInfo
+      title="Semillero Yuyai Arkeion Digital"
+      subtitle="Objetivo general"
+      href="https://siciud.udistrital.edu.co/PSemilleros/Ver/512"
+    >
+      Fomentar el desarrollo de competencias investigativas en las áreas de
+      Archivística y Gestión de la Información Digital, propiciando diálogos
+      interdisciplinares con la historia, la memoria, la cultura, la Innovación y
+      las Tecnologías de la Información y Comunicación al servicio de la ciudadanía
+      y el desarrollo social.
+    </CardInfo>
+    </div>
+  </div>
+</BaseLayout>

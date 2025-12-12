@@ -1,0 +1,50 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BogotaAntigua from "@/assets/quienes_images/bogota_antigua.jpg";
+import { Image } from "astro:assets";
+---
+
+<BaseLayout>
+	<section class="md:grid grid-cols-2 h-[80vh] max-w-7xl items-center justify-center mx-auto gap-8">
+		<div class="flex flex-col justify-center bg-gray-900 p-8 shadow-lg space-y-6">
+			<!-- Título -->
+			<div>
+				<h2 class="text-4xl font-extrabold text-white drop-shadow-md">
+					¿Quiénes Somos?
+				</h2>
+				<div class="w-20 h-1 bg-blue-500 mt-3 rounded"></div>
+			</div>
+
+			<!-- Párrafo -->
+			<p class="text-lg leading-relaxed text-gray-300">
+				Somos un grupo de investigación comprometido con el desarrollo
+				de soluciones innovadoras en el área tecnológica. Nuestra misión
+				es generar conocimiento, formar profesionales y aportar al
+				crecimiento de la sociedad a través de la ciencia y la
+				investigación aplicada.
+			</p>
+
+			<!-- Botón -->
+			<button
+				class="mt-4 inline-block px-6 py-3 bg-blue-500 text-white font-medium rounded-lg shadow hover:bg-blue-600 transition cursor-pointer" onclick="location.href='/quienes-somos'">
+				Conócenos más
+			</button>
+		</div>
+		<!-- Imagen con gradiente -->
+		<div class="relative ">
+			<Image
+				src={BogotaAntigua}
+				alt="Bogotá Antigua"
+				class="w-full h-full object-cover"
+			/>
+			<!-- Overlay para un desvanecimiento suave y largo -->
+			<div
+				class="absolute inset-0 bg-gradient-to-l
+						from-transparent from-10%
+						via-gray-800/70 via-40%
+						via-gray-900 via-100%"
+			>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

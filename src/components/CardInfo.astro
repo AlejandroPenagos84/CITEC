@@ -1,0 +1,23 @@
+---
+export interface Props {
+  title: string;
+  subtitle?: string;
+  href?: string;     // opcional: link del botón
+  cta?: string;      // texto del botón
+}
+const { title, subtitle, href, cta = "Más información" } = Astro.props;
+---
+
+<div class="bg-[#0E1729] rounded-2xl p-8 shadow-lg shadow-black/30 border border-white/10">
+  <h2 class="text-2xl font-semibold text-slate-100 tracking-tight mb-2">{title}</h2>
+  {subtitle && <h3 class="text-lg font-medium text-slate-100 mb-3">{subtitle}</h3>}
+  <div class="text-slate-300 leading-8"><slot /></div>
+
+  {href && (
+    <a href={href}
+       class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white
+              hover:bg-indigo-500 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400/60">
+      {cta}
+    </a>
+  )}
+</div>

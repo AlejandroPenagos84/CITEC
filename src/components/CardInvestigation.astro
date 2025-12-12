@@ -1,0 +1,32 @@
+---
+import { Library } from 'lucide-react';
+
+export interface Props {
+  title: string;
+  subtitle?: string;
+  href?: string;
+}
+const { title, subtitle, href } = Astro.props;
+
+const initials = title.split(" ").filter(Boolean).slice(0,2).map(s=>s[0]).join("").toUpperCase();
+---
+
+  <div
+        class="group relative block h-full rounded-2xl p-[1px]
+           bg-gradient-to-br from-indigo-500/30 via-fuchsia-500/20 to-cyan-500/30
+           shadow-[0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.35)]
+           transition-all duration-300 hover:-translate-y-1"
+  >
+    <div class="relative h-full rounded-2xl bg-slate-900/70 backdrop-blur-md p-5 ring-1 ring-white/10 flex flex-col">
+      <div class="flex items-start gap-4">
+        <div class="shrink-0 size-12 rounded-full bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white grid place-items-center font-semibold">
+          <Library className="size-5" />
+        </div>
+        <div>
+          <h3 class="text-slate-100 font-semibold tracking-tight">{title}</h3>
+          {subtitle && <p class="text-slate-300/90 text-sm">{subtitle}</p>}
+        </div>
+      </div>
+      <div class="mt-auto"></div>
+    </div>
+</div>

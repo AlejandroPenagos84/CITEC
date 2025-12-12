@@ -1,0 +1,52 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Card from "@/components/Card.astro";
+
+type NewsEntry = CollectionEntry<"news">;
+
+const news = await getCollection("news");
+
+news.sort(
+  (a: NewsEntry, b: NewsEntry) =>
+    b.data.date.getTime() - a.data.date.getTime(),
+);
+
+console.log(news)
+---
+
+<BaseLayout>
+  <div class="bg-gray-900 min-h-screen">
+    <!-- Contenedor con padding para compensar header fixed y dar aire -->
+    <div class="max-w-6xl mx-auto px-6 pt-20 md:pt-24 pb-16">
+      <!-- Título centralizado con línea de acento -->
+      <header class="text-center">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-gray-100 leading-tight">
+          Noticias
+        </h1>
+
+        <!-- línea decorativa (acento) -->
+        <div class="mt-4 flex justify-center">
+          <span class="block w-24 h-1 bg-indigo-600 rounded"></span>
+        </div>
+
+        <!-- subtítulo opcional -->
+        <p class="mt-4 text-center text-gray-400 max-w-2xl mx-auto">
+          Últimas novedades, eventos y publicaciones del grupo.
+        </p>
+      </header>
+
+      <!-- Grid de cards -->
+      <section class="mt-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {
+            news.map((item) => {
+              const { data } = item;
+              return <Card {...data} folderPath="news_images"/>;
+            })
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
